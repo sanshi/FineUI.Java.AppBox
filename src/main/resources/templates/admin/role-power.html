@@ -90,7 +90,7 @@
                 // 权限列：把一组权限渲染成复选框列表（值为权限主键，鼠标悬停显示权限名）
                 function renderPowers(value, params) {
                     var html = ['<ul class="powers">'];
-                    $.each(value, function(index, item) {
+                    (value || []).forEach(function(item, index) {
                         var itemId = 'power_checkbox_' + parseInt(item.id, 10);
                         // 权限名/标题是可编辑数据，拼进 HTML 前编码
                         var itemHtml = F.formatString('<li><span data-qtip="{0}">', F.htmlEncode(item.name));
@@ -130,7 +130,7 @@
                     getAllCheckboxEls().each(function() {
                         var checkboxEl = $(this),
                             checkboxValue = parseInt(checkboxEl.val(), 10);
-                        checkboxEl.prop('checked', $.inArray(checkboxValue, powerIds) >= 0);
+                        checkboxEl.prop('checked', (powerIds || []).indexOf(checkboxValue) >= 0);
                     });
                 }
 

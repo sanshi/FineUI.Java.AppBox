@@ -70,7 +70,7 @@
                         return;
                     }
                     var result = [];
-                    $.each(selectedRowIds, function(index, rowId) {
+                    (selectedRowIds || []).forEach(function(rowId, index) {
                         var rowData = cachedRows[rowId];
                         if (rowData) {
                             result.push('<strong>' + F.htmlEncode(rowData.values['chineseName']) + '</strong>（' + F.htmlEncode(rowData.values['name']) +
@@ -82,7 +82,7 @@
 
                 // 缓存当前页选中行的数据
                 function cacheCurrentPage() {
-                    $.each(F.ui.Grid1.getSelectedRows(true), function(index, item) {
+                    (F.ui.Grid1.getSelectedRows(true) || []).forEach(function(item, index) {
                         if (!cachedRows[item.id]) {
                             cachedRows[item.id] = item;
                         }
