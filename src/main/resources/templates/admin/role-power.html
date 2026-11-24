@@ -128,18 +128,16 @@
                 // 服务端加载完当前角色后调用：按角色已有权限勾选复选框
                 function updateRolePowers(powerIds) {
                     getAllCheckboxEls().each(function() {
-                        var checkboxEl = $(this),
-                            checkboxValue = parseInt(checkboxEl.val(), 10);
-                        checkboxEl.prop('checked', (powerIds || []).indexOf(checkboxValue) >= 0);
+                        const checkboxValue = parseInt(this.value, 10);
+                        this.checked = (powerIds || []).includes(checkboxValue);
                     });
                 }
 
                 function savePowers(event) {
                     var selectedPowerIDs = [];
                     getAllCheckboxEls().each(function() {
-                        var checkboxEl = $(this);
-                        if (checkboxEl.prop('checked')) {
-                            selectedPowerIDs.push(parseInt(checkboxEl.val(), 10));
+                        if (this.checked) {
+                            selectedPowerIDs.push(parseInt(this.value, 10));
                         }
                     });
                     F.customEvent('Grid2_SavePowers', {
