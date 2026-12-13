@@ -8,7 +8,7 @@ import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.Grid;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
@@ -24,7 +24,7 @@ import java.util.List;
 public class OnlineModel extends AdminPageBase {
 
     Grid Grid1;
-    TwinTriggerBox ttbSearchMessage;
+    TriggerBox tbxSearchMessage;
     DropDownList ddlGridPageSize;
 
     private final OnlineRepository onlineRepository;
@@ -48,7 +48,7 @@ public class OnlineModel extends AdminPageBase {
     }
 
     private void loadData() {
-        String searchText = ttbSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getValue().trim();
         LocalDateTime since = LocalDateTime.now().minusHours(2);
         Specification<Online> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
@@ -88,14 +88,7 @@ public class OnlineModel extends AdminPageBase {
         loadData();
     }
 
-    public void ttbSearchMessage_Trigger1Click(Object sender, EventArgs e) {
-        ttbSearchMessage.setValue("");
-        ttbSearchMessage.setShowTrigger1(false);
-        loadData();
-    }
-
-    public void ttbSearchMessage_Trigger2Click(Object sender, EventArgs e) {
-        ttbSearchMessage.setShowTrigger1(true);
+    public void tbxSearchMessage_Search(Object sender, EventArgs e) {
         loadData();
     }
 }

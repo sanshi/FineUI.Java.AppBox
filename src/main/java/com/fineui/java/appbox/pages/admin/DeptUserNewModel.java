@@ -12,7 +12,7 @@ import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.Grid;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
@@ -29,7 +29,7 @@ import java.util.List;
 public class DeptUserNewModel extends AdminPageBase {
 
     Grid Grid1;
-    TwinTriggerBox ttbSearchMessage;
+    TriggerBox tbxSearchMessage;
     DropDownList ddlGridPageSize;
 
     private int deptId;
@@ -66,7 +66,7 @@ public class DeptUserNewModel extends AdminPageBase {
 
     /** 尚未分配部门的用户（非 admin），可按名称搜索。 */
     private void loadData() {
-        String searchText = ttbSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getValue().trim();
         Specification<User> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (!searchText.isEmpty()) {
@@ -125,14 +125,7 @@ public class DeptUserNewModel extends AdminPageBase {
         loadData();
     }
 
-    public void ttbSearchMessage_Trigger1Click(Object sender, EventArgs e) {
-        ttbSearchMessage.setValue("");
-        ttbSearchMessage.setShowTrigger1(false);
-        loadData();
-    }
-
-    public void ttbSearchMessage_Trigger2Click(Object sender, EventArgs e) {
-        ttbSearchMessage.setShowTrigger1(true);
+    public void tbxSearchMessage_Search(Object sender, EventArgs e) {
         loadData();
     }
 }

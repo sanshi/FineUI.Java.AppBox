@@ -16,7 +16,7 @@ import com.fineui.java.core.GridCommandEventArgs;
 import com.fineui.java.core.controls.Button;
 import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.Grid;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
@@ -34,7 +34,7 @@ public class TitleUserModel extends AdminPageBase {
 
     Grid Grid1;
     Grid Grid2;
-    TwinTriggerBox ttbSearchMessage;
+    TriggerBox tbxSearchMessage;
     DropDownList ddlGridPageSize;
     Button btnNew;
     Button btnDeleteSelected;
@@ -95,7 +95,7 @@ public class TitleUserModel extends AdminPageBase {
             return;
         }
         Title title = titleRepository.getReferenceById(titleId);
-        String searchText = ttbSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getValue().trim();
         Specification<User> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (!searchText.isEmpty()) {
@@ -147,14 +147,7 @@ public class TitleUserModel extends AdminPageBase {
         loadGrid2Data();
     }
 
-    public void ttbSearchMessage_Trigger1Click(Object sender, EventArgs e) {
-        ttbSearchMessage.setValue("");
-        ttbSearchMessage.setShowTrigger1(false);
-        loadGrid2Data();
-    }
-
-    public void ttbSearchMessage_Trigger2Click(Object sender, EventArgs e) {
-        ttbSearchMessage.setShowTrigger1(true);
+    public void tbxSearchMessage_Search(Object sender, EventArgs e) {
         loadGrid2Data();
     }
 

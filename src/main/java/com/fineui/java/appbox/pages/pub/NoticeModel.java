@@ -6,7 +6,7 @@ import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.controls.Label;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 
@@ -33,7 +33,7 @@ import java.util.Locale;
 public class NoticeModel extends PageBase {
 
     Grid Grid1;
-    TwinTriggerBox ttbSearchTitle;
+    TriggerBox tbxSearchTitle;
     Label labSignedIn;
 
     private List<Notice> notices;
@@ -54,7 +54,7 @@ public class NoticeModel extends PageBase {
     }
 
     private void loadData() {
-        String searchText = ttbSearchTitle.getValue().trim().toLowerCase(Locale.ROOT);
+        String searchText = tbxSearchTitle.getValue().trim().toLowerCase(Locale.ROOT);
         List<Notice> filtered = new ArrayList<>();
         for (Notice notice : NoticeData.all()) {
             if (searchText.isEmpty() || notice.getTitle().toLowerCase(Locale.ROOT).contains(searchText)) {
@@ -81,15 +81,7 @@ public class NoticeModel extends PageBase {
         loadData();
     }
 
-    public void ttbSearchTitle_Trigger1Click(Object sender, EventArgs e) {
-        ttbSearchTitle.setValue("");
-        ttbSearchTitle.setShowTrigger1(false);
-        Grid1.setPageIndex(0);
-        loadData();
-    }
-
-    public void ttbSearchTitle_Trigger2Click(Object sender, EventArgs e) {
-        ttbSearchTitle.setShowTrigger1(true);
+    public void tbxSearchTitle_Search(Object sender, EventArgs e) {
         Grid1.setPageIndex(0);
         loadData();
     }

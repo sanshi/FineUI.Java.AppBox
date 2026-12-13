@@ -13,9 +13,9 @@
                         <f:rows>
                             <f:form-row id="FormRow1">
                                 <f:items>
-                                    <f:twin-trigger-box id="ttbSearchMessage" show-label="false" empty-text="在用户名称中搜索" trigger1-icon="Clear"
-                                        trigger2-icon="Search" show-trigger1="false" on-trigger1-click="ttbSearchMessage_Trigger1Click"
-                                        on-trigger2-click="ttbSearchMessage_Trigger2Click"></f:twin-trigger-box>
+                                    <f:trigger-box id="tbxSearchMessage" show-label="false" empty-text="在用户名称中搜索" trigger-icon="Search"
+                                        auto-show-clear-icon="true" on-clear-icon-click="tbxSearchMessage_Search"
+                                        on-trigger-click="tbxSearchMessage_Search"></f:trigger-box>
                                     <f:radio-button-list id="rblEnableStatus" on-selected-index-changed="rblEnableStatus_SelectedIndexChanged" label="启用状态"
                                         column-number="3">
                                         <f:radio-item text="全部" selected="true" value="all"></f:radio-item>

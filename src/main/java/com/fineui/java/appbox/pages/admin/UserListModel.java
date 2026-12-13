@@ -16,7 +16,7 @@ import com.fineui.java.core.controls.Button;
 import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.controls.RadioButtonList;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
@@ -34,7 +34,7 @@ import java.util.List;
 public class UserListModel extends AdminPageBase {
 
     Grid Grid1;
-    TwinTriggerBox ttbSearchMessage;
+    TriggerBox tbxSearchMessage;
     RadioButtonList rblEnableStatus;
     DropDownList ddlGridPageSize;
     Button btnNew;
@@ -79,7 +79,7 @@ public class UserListModel extends AdminPageBase {
     }
 
     private void loadData() {
-        String searchText = ttbSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getValue().trim();
         String enableStatus = rblEnableStatus.getSelectedValue();
         boolean isAdmin = "admin".equals(getIdentityName());
 
@@ -130,16 +130,7 @@ public class UserListModel extends AdminPageBase {
         loadData();
     }
 
-    public void ttbSearchMessage_Trigger1Click(Object sender, EventArgs e) {
-        // 清空输入框的内容，并隐藏清空图标
-        ttbSearchMessage.setValue("");
-        ttbSearchMessage.setShowTrigger1(false);
-        loadData();
-    }
-
-    public void ttbSearchMessage_Trigger2Click(Object sender, EventArgs e) {
-        // 显示清空图标
-        ttbSearchMessage.setShowTrigger1(true);
+    public void tbxSearchMessage_Search(Object sender, EventArgs e) {
         loadData();
     }
 

@@ -14,7 +14,7 @@ import com.fineui.java.core.MessageBoxIcon;
 import com.fineui.java.core.controls.Button;
 import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.Grid;
-import com.fineui.java.core.controls.TwinTriggerBox;
+import com.fineui.java.core.controls.TriggerBox;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 
@@ -26,7 +26,7 @@ import java.util.List;
 public class RoleModel extends AdminPageBase {
 
     Grid Grid1;
-    TwinTriggerBox ttbSearchMessage;
+    TriggerBox tbxSearchMessage;
     DropDownList ddlGridPageSize;
     Button btnNew;
 
@@ -59,7 +59,7 @@ public class RoleModel extends AdminPageBase {
     }
 
     private void loadData() {
-        String searchText = ttbSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getValue().trim();
         Specification<Role> spec = (root, query, cb) -> searchText.isEmpty()
                 ? cb.conjunction()
                 : cb.like(root.get("name"), "%" + searchText + "%");
@@ -87,14 +87,7 @@ public class RoleModel extends AdminPageBase {
         loadData();
     }
 
-    public void ttbSearchMessage_Trigger1Click(Object sender, EventArgs e) {
-        ttbSearchMessage.setValue("");
-        ttbSearchMessage.setShowTrigger1(false);
-        loadData();
-    }
-
-    public void ttbSearchMessage_Trigger2Click(Object sender, EventArgs e) {
-        ttbSearchMessage.setShowTrigger1(true);
+    public void tbxSearchMessage_Search(Object sender, EventArgs e) {
         loadData();
     }
 
