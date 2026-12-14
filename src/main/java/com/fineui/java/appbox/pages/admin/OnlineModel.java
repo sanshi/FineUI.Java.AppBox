@@ -48,7 +48,7 @@ public class OnlineModel extends AdminPageBase {
     }
 
     private void loadData() {
-        String searchText = tbxSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getText().trim();
         LocalDateTime since = LocalDateTime.now().minusHours(2);
         Specification<Online> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();

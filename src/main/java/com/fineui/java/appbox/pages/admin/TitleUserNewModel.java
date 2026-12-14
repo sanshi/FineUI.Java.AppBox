@@ -68,7 +68,7 @@ public class TitleUserNewModel extends AdminPageBase {
     /** 尚不属于当前职称的用户（非 admin），可按名称搜索。 */
     private void loadData() {
         Title title = titleRepository.getReferenceById(titleId);
-        String searchText = tbxSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getText().trim();
         Specification<User> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (!searchText.isEmpty()) {

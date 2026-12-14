@@ -59,7 +59,7 @@ public class RoleModel extends AdminPageBase {
     }
 
     private void loadData() {
-        String searchText = tbxSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getText().trim();
         Specification<Role> spec = (root, query, cb) -> searchText.isEmpty()
                 ? cb.conjunction()
                 : cb.like(root.get("name"), "%" + searchText + "%");

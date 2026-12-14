@@ -63,8 +63,8 @@ public class MenuNewModel extends AdminPageBase {
         String parentValue = ddbParent.getValue();
         menu.setParentId(intOrNull(parentValue));
         // 浏览权限：按权限名解析为主键，填了却不存在则提示
-        if (!resolveViewPower(menu, tbxViewPower.getValue().trim(), powerRepository)) {
-            Alert.show("浏览权限 " + tbxViewPower.getValue().trim() + " 不存在！");
+        if (!resolveViewPower(menu, tbxViewPower.getText().trim(), powerRepository)) {
+            Alert.show("浏览权限 " + tbxViewPower.getText().trim() + " 不存在！");
             return;
         }
         menuRepository.save(menu);

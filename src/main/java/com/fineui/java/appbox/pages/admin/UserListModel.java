@@ -79,7 +79,7 @@ public class UserListModel extends AdminPageBase {
     }
 
     private void loadData() {
-        String searchText = tbxSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getText().trim();
         String enableStatus = rblEnableStatus.getSelectedValue();
         boolean isAdmin = "admin".equals(getIdentityName());
 

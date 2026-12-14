@@ -58,7 +58,7 @@ public class TitleModel extends AdminPageBase {
     }
 
     private void loadData() {
-        String searchText = tbxSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getText().trim();
         Specification<Title> spec = (root, query, cb) -> searchText.isEmpty()
                 ? cb.conjunction()
                 : cb.like(root.get("name"), "%" + searchText + "%");

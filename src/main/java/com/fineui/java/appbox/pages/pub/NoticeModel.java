@@ -54,7 +54,7 @@ public class NoticeModel extends PageBase {
     }
 
     private void loadData() {
-        String searchText = tbxSearchTitle.getValue().trim().toLowerCase(Locale.ROOT);
+        String searchText = tbxSearchTitle.getText().trim().toLowerCase(Locale.ROOT);
         List<Notice> filtered = new ArrayList<>();
         for (Notice notice : NoticeData.all()) {
             if (searchText.isEmpty() || notice.getTitle().toLowerCase(Locale.ROOT).contains(searchText)) {

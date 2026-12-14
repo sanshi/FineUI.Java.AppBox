@@ -96,7 +96,7 @@ public class RoleUserModel extends AdminPageBase {
             return;
         }
         Role role = roleRepository.getReferenceById(roleId);
-        String searchText = tbxSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getText().trim();
         Specification<User> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (!searchText.isEmpty()) {

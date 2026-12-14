@@ -24,7 +24,7 @@ public class ConfigModel extends AdminPageBase {
         if (!isPostBack()) {
             btnSave.setEnabled(checkPower("CoreConfigEdit"));
             ddlPageSize.setSelectedValue(String.valueOf(configService.getPageSize()));
-            tbxHelpList.setValue(prettyJson(configService.getHelpList()));
+            tbxHelpList.setText(prettyJson(configService.getHelpList()));
         }
     }
 
@@ -33,7 +33,7 @@ public class ConfigModel extends AdminPageBase {
             checkPowerFailWithAlert();
             return;
         }
-        String helpList = tbxHelpList.getValue().trim();
+        String helpList = tbxHelpList.getText().trim();
         try {
             JsonNode node = Json.parse(helpList);
             if (node == null || !node.isArray()) {

@@ -66,7 +66,7 @@ public class DeptUserNewModel extends AdminPageBase {
 
     /** 尚未分配部门的用户（非 admin），可按名称搜索。 */
     private void loadData() {
-        String searchText = tbxSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getText().trim();
         Specification<User> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (!searchText.isEmpty()) {

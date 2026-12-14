@@ -62,7 +62,7 @@ public class PowerModel extends AdminPageBase {
     }
 
     private void loadData() {
-        String searchText = tbxSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getText().trim();
         Specification<Power> spec = (root, query, cb) -> searchText.isEmpty()
                 ? cb.conjunction()
                 : cb.or(cb.like(root.get("name"), "%" + searchText + "%"),

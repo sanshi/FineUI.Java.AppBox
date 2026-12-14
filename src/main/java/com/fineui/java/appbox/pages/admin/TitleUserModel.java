@@ -95,7 +95,7 @@ public class TitleUserModel extends AdminPageBase {
             return;
         }
         Title title = titleRepository.getReferenceById(titleId);
-        String searchText = tbxSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getText().trim();
         Specification<User> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (!searchText.isEmpty()) {

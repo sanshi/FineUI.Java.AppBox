@@ -67,7 +67,7 @@ public class MenuEditModel extends AdminPageBase {
 
     public void Page_Load(Object sender, EventArgs e) {
         if (!isPostBack()) {
-            tbxViewPower.setValue(menu.getViewPowerName() == null ? "" : menu.getViewPowerName());
+            tbxViewPower.setText(menu.getViewPowerName() == null ? "" : menu.getViewPowerName());
             MenuIconItems.fill(rblIconList);
             if (menu.getImageUrl() != null && !menu.getImageUrl().isEmpty()) {
                 rblIconList.setSelectedValue(menu.getImageUrl());
@@ -138,7 +138,7 @@ public class MenuEditModel extends AdminPageBase {
             Alert.show("上级菜单不能是本菜单或其下级菜单！");
             return;
         }
-        String viewPowerName = tbxViewPower.getValue().trim();
+        String viewPowerName = tbxViewPower.getText().trim();
         if (!MenuNewModel.resolveViewPower(storedMenu, viewPowerName, powerRepository)) {
             Alert.show("浏览权限 " + viewPowerName + " 不存在！");
             return;

@@ -69,7 +69,7 @@ public class UserChangePasswordModel extends AdminPageBase {
             Alert.show("你无权编辑超级管理员！");
             return;
         }
-        String newPassword = tbxPassword.getValue().trim();
+        String newPassword = tbxPassword.getText().trim();
         if (newPassword.isEmpty()) {
             tbxPassword.markInvalid("新密码不能为空！");
             return;

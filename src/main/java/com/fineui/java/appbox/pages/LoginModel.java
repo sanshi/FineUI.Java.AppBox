@@ -37,8 +37,8 @@ public class LoginModel extends PageBase {
     }
 
     public void btnSubmit_Click(Object sender, EventArgs e) {
-        String userName = tbxUserName.getValue().trim();
-        String password = tbxPassword.getValue().trim();
+        String userName = tbxUserName.getText().trim();
+        String password = tbxPassword.getText().trim();
 
         Optional<User> found = userRepository.findByName(userName);
         if (found.isEmpty() || !PasswordUtil.comparePasswords(found.get().getPassword(), password)) {

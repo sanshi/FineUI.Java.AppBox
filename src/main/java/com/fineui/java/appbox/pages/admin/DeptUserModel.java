@@ -94,7 +94,7 @@ public class DeptUserModel extends AdminPageBase {
             Grid2.dataBind();
             return;
         }
-        String searchText = tbxSearchMessage.getValue().trim();
+        String searchText = tbxSearchMessage.getText().trim();
         Specification<User> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (!searchText.isEmpty()) {

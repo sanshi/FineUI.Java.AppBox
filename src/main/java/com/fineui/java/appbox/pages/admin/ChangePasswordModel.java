@@ -25,9 +25,9 @@ public class ChangePasswordModel extends AdminPageBase {
     }
 
     public void btnSave_Click(Object sender, EventArgs e) {
-        String oldPass = tbxOldPassword.getValue().trim();
-        String newPass = tbxNewPassword.getValue().trim();
-        String confirmNewPass = tbxConfirmNewPassword.getValue().trim();
+        String oldPass = tbxOldPassword.getText().trim();
+        String newPass = tbxNewPassword.getText().trim();
+        String confirmNewPass = tbxConfirmNewPassword.getText().trim();
         if (newPass.isEmpty()) {
             tbxNewPassword.markInvalid("新密码不能为空！");
             return;
