@@ -16,7 +16,8 @@
                             <f:button id="btnSaveClose" icon="SystemSaveClose" text="选择后关闭" on-click="btnSaveClose_Click"></f:button>
                             <f:toolbar-fill></f:toolbar-fill>
                             <f:trigger-box id="tbxSearchMessage" show-label="false" empty-text="在用户名称中搜索" trigger-icon="Search" auto-show-clear-icon="true"
-                                on-clear-icon-click="tbxSearchMessage_Search" on-trigger-click="tbxSearchMessage_Search"></f:trigger-box>
+                                enable-blur-action="true" on-clear-icon-click="tbxSearchMessage_Search"
+                                on-trigger-click="tbxSearchMessage_Search"></f:trigger-box>
                         </f:items>
                     </f:toolbar>
                 </f:toolbars>
