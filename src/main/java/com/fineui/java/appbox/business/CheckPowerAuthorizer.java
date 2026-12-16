@@ -37,11 +37,11 @@ public final class CheckPowerAuthorizer
 
     @Override
     public Future<ClientCommand> onAuthorizationFailed(CheckPower rule, EventAuthorizationFailedContext context) {
-        // 日志区分单条和批量删除等事件入口，通知只显示用户能看懂的权限标题。
+        // 日志区分单条和批量删除等事件入口，弹框只显示用户能看懂的权限标题。
         LOG.warn("拒绝操作，权限 {}，事件 {}.{}", rule.value(),
                 context.getPageType().getSimpleName(), context.getHandlerMethod().getName());
 
         String message = authService.getPowerDeniedMessage(rule.value());
-        return CompletableFuture.completedFuture(ClientCommand.notify(message, MessageBoxIcon.Warning));
+        return CompletableFuture.completedFuture(ClientCommand.alert(message, MessageBoxIcon.Error));
     }
 }

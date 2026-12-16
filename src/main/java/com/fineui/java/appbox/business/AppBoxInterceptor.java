@@ -21,7 +21,7 @@ import java.util.Map;
  *   <li>已登录用户手工访问登录页 → 直接跳首页；</li>
  *   <li>已登录用户的每次请求 → 刷新在线记录（按节流间隔写库）；</li>
  *   <li>页面类上有 {@link CheckPower} 时校验页面权限。首次访问跳转到独立的 403 页面，
- *       FineUI 回发在原页显示通知，其他请求直接返回 403。</li>
+ *       FineUI 回发在原页显示警告弹框，其他请求直接返回 403。</li>
  * </ol>
  * 页面检查通过后，具体操作仍由 FineUI 在调用事件前检查。
  */
@@ -91,10 +91,10 @@ public class AppBoxInterceptor implements HandlerInterceptor {
     }
 
     private void writePageDeniedNotification(HttpServletResponse response) throws IOException {
-        // 拦截器先于 FineUI 回发控制器执行。这里只收集通知，不创建业务页面，也不加载控件数据。
+        // 拦截器先于 FineUI 回发控制器执行。这里只登记警告弹框，不创建业务页面，也不加载控件数据。
         PageContext.begin(null, true);
         try {
-            PageContext.execute(ClientCommand.notify(CHECK_POWER_FAIL_PAGE_MESSAGE, MessageBoxIcon.Warning));
+            PageContext.execute(ClientCommand.alert(CHECK_POWER_FAIL_PAGE_MESSAGE, MessageBoxIcon.Warning));
             response.setContentType("application/json;charset=UTF-8");
             response.getWriter().write(codec.write(Map.of("commands", PageContext.current().commands())));
         } finally {

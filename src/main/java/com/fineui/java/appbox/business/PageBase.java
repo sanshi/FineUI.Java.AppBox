@@ -107,7 +107,7 @@ public abstract class PageBase extends FineUIPageBase {
             return true;
         }
         String message = authService.getPowerDeniedMessage(powerName);
-        PageContext.abortPostback(ClientCommand.notify(message, MessageBoxIcon.Warning));
+        PageContext.abortPostback(ClientCommand.alert(message, MessageBoxIcon.Error));
         return false;
     }
 
