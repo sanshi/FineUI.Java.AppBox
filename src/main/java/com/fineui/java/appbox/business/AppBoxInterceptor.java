@@ -1,5 +1,9 @@
 package com.fineui.java.appbox.business;
 
+import com.fineui.java.autoconfigure.StateCodec;
+import com.fineui.java.core.ClientCommand;
+import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.PageContext;
 import com.fineui.java.core.PageRegistry;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -7,34 +11,38 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
 /**
  * 页面请求拦截器（首屏 GET 与回发 POST 都经过）：
  * <ol>
  *   <li>已登录用户手工访问登录页 → 直接跳首页；</li>
  *   <li>已登录用户的每次请求 → 刷新在线记录（按节流间隔写库）；</li>
- *   <li>页面类上有 {@link CheckPower} → 校验当前用户权限：首屏不通过输出提示页，回发不通过返回 403
- *       （客户端 {@code common.js} 的 {@code F.beforeAjaxError} 钩子据此弹出「您无权进行此操作！」）。</li>
+ *   <li>页面类上有 {@link CheckPower} 时校验页面权限。首次访问跳转到独立的 403 页面，
+ *       FineUI 回发在原页显示通知，其他请求直接返回 403。</li>
  * </ol>
- * 页面级校验只是第一道闸；各页的按钮可用状态（控件级）与删除/保存事件开头的二次校验（操作级）仍按各自权限名判定。
+ * 页面检查通过后，具体操作仍由 FineUI 在调用事件前检查。
  */
 @Component
 public class AppBoxInterceptor implements HandlerInterceptor {
 
-    public static final String CHECK_POWER_FAIL_PAGE_MESSAGE = "您无权访问此页面！";
+    public static final String CHECK_POWER_FAIL_PAGE_MESSAGE = "您已无权访问此页面，请联系管理员。";
     public static final String CHECK_POWER_FAIL_ACTION_MESSAGE = "您无权进行此操作！";
 
     private final PageRegistry registry;
     private final AuthService authService;
     private final OnlineService onlineService;
+    private final StateCodec codec;
     private final String homeRoute;
 
     public AppBoxInterceptor(PageRegistry registry, AuthService authService, OnlineService onlineService,
-                             @Value("${fineui.home:index}") String homeRoute) {
+                             StateCodec codec, @Value("${fineui.home:index}") String homeRoute) {
         this.registry = registry;
         this.authService = authService;
         this.onlineService = onlineService;
+        this.codec = codec;
         this.homeRoute = homeRoute;
     }
 
@@ -68,19 +76,30 @@ public class AppBoxInterceptor implements HandlerInterceptor {
             Class<?> pageClass = registry.pageClass(canonical);
             CheckPower checkPower = pageClass == null ? null : pageClass.getAnnotation(CheckPower.class);
             if (checkPower != null && !authService.checkPower(checkPower.value())) {
-                response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-                response.setCharacterEncoding(StandardCharsets.UTF_8.name());
                 if (isGet) {
-                    response.setContentType("text/html;charset=UTF-8");
-                    response.getWriter().write("<!DOCTYPE html><html><head><meta charset=\"utf-8\"/></head><body>"
-                            + CHECK_POWER_FAIL_PAGE_MESSAGE + "</body></html>");
+                    response.sendRedirect(request.getContextPath() + "/access-denied");
+                } else if ("POST".equalsIgnoreCase(request.getMethod())
+                        && "true".equals(request.getHeader("X-FineUI-Ajax"))) {
+                    writePageDeniedNotification(response);
                 } else {
-                    response.setContentType("text/plain;charset=UTF-8");
-                    response.getWriter().write(CHECK_POWER_FAIL_ACTION_MESSAGE);
+                    response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                 }
                 return false;
             }
         }
         return true;
+    }
+
+    private void writePageDeniedNotification(HttpServletResponse response) throws IOException {
+        // 拦截器先于 FineUI 回发控制器执行。这里只收集通知，不创建业务页面，也不加载控件数据。
+        PageContext.begin(null, true);
+        try {
+            PageContext.execute(ClientCommand.notify(CHECK_POWER_FAIL_PAGE_MESSAGE, MessageBoxIcon.Warning));
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().write(codec.write(Map.of("commands", PageContext.current().commands())));
+        } finally {
+            // 即使输出失败，也不能把本次命令留给复用当前线程的下一个请求。
+            PageContext.clear();
+        }
     }
 }

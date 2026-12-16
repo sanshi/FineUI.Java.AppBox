@@ -231,6 +231,15 @@ public class AuthService {
         return getRolePowerNames().contains(powerName);
     }
 
+    // 仅在拒绝操作时读取权限标题。权限已删除时仍给出普通提示，不把内部权限码发给用户。
+    String getPowerDeniedMessage(String powerName) {
+        return powerRepository.findByName(powerName)
+                .map(Power::getTitle)
+                .filter(title -> !title.isBlank())
+                .map(title -> "您没有“" + title + "”的权限。")
+                .orElse(AppBoxInterceptor.CHECK_POWER_FAIL_ACTION_MESSAGE);
+    }
+
     static HttpServletRequest currentRequest() {
         RequestAttributes attrs = RequestContextHolder.currentRequestAttributes();
         return ((ServletRequestAttributes) attrs).getRequest();

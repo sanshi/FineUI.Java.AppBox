@@ -1,6 +1,7 @@
 package com.fineui.java.appbox.business;
 
 import com.fineui.java.core.Alert;
+import com.fineui.java.core.ClientCommand;
 import com.fineui.java.core.FineUIPageBase;
 import com.fineui.java.core.GridCommandEventArgs;
 import com.fineui.java.core.MessageBoxIcon;
@@ -105,7 +106,8 @@ public abstract class PageBase extends FineUIPageBase {
         if (authService.isAuthenticated() && checkPower(powerName)) {
             return true;
         }
-        PageContext.abortPage(AppBoxInterceptor.CHECK_POWER_FAIL_ACTION_MESSAGE, MessageBoxIcon.Warning);
+        String message = authService.getPowerDeniedMessage(powerName);
+        PageContext.abortPostback(ClientCommand.notify(message, MessageBoxIcon.Warning));
         return false;
     }
 

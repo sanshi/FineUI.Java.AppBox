@@ -1,6 +1,7 @@
 package com.fineui.java.appbox.business;
 
 import com.fineui.java.core.ClientCommand;
+import com.fineui.java.core.MessageBoxIcon;
 import com.fineui.java.web.EventAuthorizationFailedContext;
 import com.fineui.java.web.FineUIEventAuthorizer;
 import jakarta.servlet.http.HttpServletRequest;
@@ -36,9 +37,11 @@ public final class CheckPowerAuthorizer
 
     @Override
     public Future<ClientCommand> onAuthorizationFailed(CheckPower rule, EventAuthorizationFailedContext context) {
-        // 单条和批量删除共用权限，记录被拒绝的实际入口。浏览器仍只看到统一的无权提示。
+        // 日志区分单条和批量删除等事件入口，通知只显示用户能看懂的权限标题。
         LOG.warn("拒绝操作，权限 {}，事件 {}.{}", rule.value(),
                 context.getPageType().getSimpleName(), context.getHandlerMethod().getName());
-        return FineUIEventAuthorizer.super.onAuthorizationFailed(rule, context);
+
+        String message = authService.getPowerDeniedMessage(rule.value());
+        return CompletableFuture.completedFuture(ClientCommand.notify(message, MessageBoxIcon.Warning));
     }
 }
