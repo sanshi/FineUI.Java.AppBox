@@ -1,7 +1,11 @@
 package com.fineui.java.appbox.business;
 
+import com.fineui.java.core.ClientCommand;
+import com.fineui.java.web.EventAuthorizationFailedContext;
 import com.fineui.java.web.FineUIEventAuthorizer;
 import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.CompletableFuture;
@@ -12,6 +16,7 @@ import java.util.concurrent.Future;
 public final class CheckPowerAuthorizer
         implements FineUIEventAuthorizer<CheckPower> {
 
+    private static final Logger LOG = LoggerFactory.getLogger(CheckPowerAuthorizer.class);
     private final AuthService authService;
 
     public CheckPowerAuthorizer(AuthService authService) {
@@ -27,5 +32,13 @@ public final class CheckPowerAuthorizer
 
         boolean allowed = authService.isAuthenticated() && authService.checkPower(name);
         return CompletableFuture.completedFuture(allowed);
+    }
+
+    @Override
+    public Future<ClientCommand> onAuthorizationFailed(CheckPower rule, EventAuthorizationFailedContext context) {
+        // 单条和批量删除共用权限，记录被拒绝的实际入口。浏览器仍只看到统一的无权提示。
+        LOG.warn("拒绝操作，权限 {}，事件 {}.{}", rule.value(),
+                context.getPageType().getSimpleName(), context.getHandlerMethod().getName());
+        return FineUIEventAuthorizer.super.onAuthorizationFailed(rule, context);
     }
 }
