@@ -139,38 +139,34 @@ public class UserListModel extends AdminPageBase {
     }
 
     /** 批量操作：客户端把勾选行的主键经 F.customEvent 回传。 */
-    public void Page_CustomEvent(Object sender, CustomEventArgs e) {
+    @CheckPower("CoreUserDelete")
+    public void Grid1_DeleteRows(Object sender, CustomEventArgs e) {
         JsonNode args = Json.parse(e.getArgument());
         List<Integer> rowIds = toIntList(args.get("rowIDs"));
-        if ("Grid1_DeleteRows".equals(e.getEventName())) {
-            deleteRows(rowIds);
-        } else if ("Grid1_EnableRows".equals(e.getEventName())) {
-            if (!checkPower("CoreUserEdit")) {
-                checkPowerFailWithAlert();
+        deleteRows(rowIds);
+    }
+
+    @CheckPower("CoreUserEdit")
+    public void Grid1_EnableRows(Object sender, CustomEventArgs e) {
+        JsonNode args = Json.parse(e.getArgument());
+        List<Integer> rowIds = toIntList(args.get("rowIDs"));
+        boolean enabled = "enable".equals(args.path("action").asText());
+        List<User> toUpdate = userRepository.findAllById(rowIds);
+        // 列表里看不到 admin，但回传的主键不可信：先整体校验，确认没有 admin 再改值
+        for (User user : toUpdate) {
+            if ("admin".equals(user.getName())) {
+                Alert.showInTop("不能修改超级管理员（admin）的启用状态！", "", MessageBoxIcon.Warning);
                 return;
             }
-            boolean enabled = "enable".equals(args.path("action").asText());
-            List<User> toUpdate = userRepository.findAllById(rowIds);
-            // 列表里看不到 admin，但回传的主键不可信：先整体校验，确认没有 admin 再改值
-            for (User user : toUpdate) {
-                if ("admin".equals(user.getName())) {
-                    Alert.showInTop("不能修改超级管理员（admin）的启用状态！", "", MessageBoxIcon.Warning);
-                    return;
-                }
-            }
-            for (User user : toUpdate) {
-                user.setEnabled(enabled);
-            }
-            userRepository.saveAll(toUpdate);
-            loadData();
         }
+        for (User user : toUpdate) {
+            user.setEnabled(enabled);
+        }
+        userRepository.saveAll(toUpdate);
+        loadData();
     }
 
     private void deleteRows(List<Integer> rowIds) {
-        if (!checkPower("CoreUserDelete")) {
-            checkPowerFailWithAlert();
-            return;
-        }
         List<User> toDelete = userRepository.findAllById(rowIds);
         for (User user : toDelete) {
             if ("admin".equals(user.getName())) {
@@ -183,12 +179,11 @@ public class UserListModel extends AdminPageBase {
     }
 
     /** 行命令：删除（行主键从数据键取）。 */
-    public void Grid1_RowCommand(Object sender, GridCommandEventArgs e) {
-        if ("Delete".equals(e.getCommandName())) {
-            Integer rowId = getRowId(e);
-            if (rowId != null) {
-                deleteRows(List.of(rowId));
-            }
+    @CheckPower("CoreUserDelete")
+    public void Grid1_Delete(Object sender, GridCommandEventArgs e) {
+        Integer rowId = getRowId(e);
+        if (rowId != null) {
+            deleteRows(List.of(rowId));
         }
     }
 }

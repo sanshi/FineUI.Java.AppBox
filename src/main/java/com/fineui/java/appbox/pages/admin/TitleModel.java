@@ -90,23 +90,17 @@ public class TitleModel extends AdminPageBase {
         loadData();
     }
 
-    public void Grid1_RowCommand(Object sender, GridCommandEventArgs e) {
-        if ("Delete".equals(e.getCommandName())) {
-            Integer rowId = getRowId(e);
-            if (rowId == null) {
-                return;
-            }
-            // 在操作之前进行权限检查
-            if (!checkPower("CoreTitleDelete")) {
-                checkPowerFailWithAlert();
-                return;
-            }
-            if (userRepository.countByTitlesId(rowId) > 0) {
-                Alert.showInTop("删除失败！需要先清空属于此职称的用户！", "", MessageBoxIcon.Warning);
-                return;
-            }
-            titleRepository.deleteById(rowId);
-            loadData();
+    @CheckPower("CoreTitleDelete")
+    public void Grid1_Delete(Object sender, GridCommandEventArgs e) {
+        Integer rowId = getRowId(e);
+        if (rowId == null) {
+            return;
         }
+        if (userRepository.countByTitlesId(rowId) > 0) {
+            Alert.showInTop("删除失败！需要先清空属于此职称的用户！", "", MessageBoxIcon.Warning);
+            return;
+        }
+        titleRepository.deleteById(rowId);
+        loadData();
     }
 }

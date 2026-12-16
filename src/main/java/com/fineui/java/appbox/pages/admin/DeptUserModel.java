@@ -143,21 +143,16 @@ public class DeptUserModel extends AdminPageBase {
         loadGrid2Data();
     }
 
-    public void Page_CustomEvent(Object sender, CustomEventArgs e) {
-        if ("Grid2_DeleteRows".equals(e.getEventName())) {
-            JsonNode args = Json.parse(e.getArgument());
-            deleteRows(toIntList(args.get("rowIDs")));
-        }
+    @CheckPower("CoreDeptUserDelete")
+    public void Grid2_DeleteRows(Object sender, CustomEventArgs e) {
+        JsonNode args = Json.parse(e.getArgument());
+        deleteRows(toIntList(args.get("rowIDs")));
     }
 
     /** 把这些用户从当前部门移除（清空用户的所属部门）。 */
     private void deleteRows(List<Integer> userIds) {
         Integer deptId = selectedDeptId();
         if (deptId == null) {
-            return;
-        }
-        if (!checkPower("CoreDeptUserDelete")) {
-            checkPowerFailWithAlert();
             return;
         }
         List<User> selected = userRepository.findAllById(userIds);
@@ -170,12 +165,11 @@ public class DeptUserModel extends AdminPageBase {
         loadGrid2Data();
     }
 
-    public void Grid2_RowCommand(Object sender, GridCommandEventArgs e) {
-        if ("Delete".equals(e.getCommandName())) {
-            Integer rowId = getRowId(e);
-            if (rowId != null) {
-                deleteRows(List.of(rowId));
-            }
+    @CheckPower("CoreDeptUserDelete")
+    public void Grid2_Delete(Object sender, GridCommandEventArgs e) {
+        Integer rowId = getRowId(e);
+        if (rowId != null) {
+            deleteRows(List.of(rowId));
         }
     }
 }

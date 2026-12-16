@@ -28,11 +28,8 @@ public class ConfigModel extends AdminPageBase {
         }
     }
 
+    @CheckPower("CoreConfigEdit")
     public void btnSave_Click(Object sender, EventArgs e) {
-        if (!checkPower("CoreConfigEdit")) {
-            checkPowerFailWithAlert();
-            return;
-        }
         String helpList = tbxHelpList.getText().trim();
         try {
             JsonNode node = Json.parse(helpList);

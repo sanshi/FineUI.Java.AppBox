@@ -5,13 +5,12 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/**
- * 页面级权限声明：标在页面类上，值是浏览该页所需的权限名（如 {@code CoreUserView}）。
- * 由 {@link AppBoxInterceptor} 在首屏 GET 与回发 POST 两条路径上统一校验；不通过时首屏输出提示页、回发返回 403
- * （客户端 {@code common.js} 据此弹出「您无权进行此操作！」）。
- */
+import com.fineui.java.web.FineUIEventAuthorize;
+
+/** 类上的权限由页面拦截器检查，事件上的权限由 FineUI 在调用操作前检查。 */
 @Retention(RetentionPolicy.RUNTIME)
-@Target(ElementType.TYPE)
+@Target({ElementType.TYPE, ElementType.METHOD})
+@FineUIEventAuthorize(CheckPowerAuthorizer.class)
 public @interface CheckPower {
 
     String value();

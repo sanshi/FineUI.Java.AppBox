@@ -151,21 +151,16 @@ public class TitleUserModel extends AdminPageBase {
         loadGrid2Data();
     }
 
-    public void Page_CustomEvent(Object sender, CustomEventArgs e) {
-        if ("Grid2_DeleteRows".equals(e.getEventName())) {
-            JsonNode args = Json.parse(e.getArgument());
-            deleteRows(toIntList(args.get("rowIDs")));
-        }
+    @CheckPower("CoreTitleUserDelete")
+    public void Grid2_DeleteRows(Object sender, CustomEventArgs e) {
+        JsonNode args = Json.parse(e.getArgument());
+        deleteRows(toIntList(args.get("rowIDs")));
     }
 
     /** 把这些用户从当前职称移除（用户是职称关系的维护方，改用户的职称集合）。 */
     private void deleteRows(List<Integer> userIds) {
         Integer titleId = selectedTitleId();
         if (titleId == null) {
-            return;
-        }
-        if (!checkPower("CoreTitleUserDelete")) {
-            checkPowerFailWithAlert();
             return;
         }
         List<User> selected = userRepository.findAllById(userIds);
@@ -176,12 +171,11 @@ public class TitleUserModel extends AdminPageBase {
         loadGrid2Data();
     }
 
-    public void Grid2_RowCommand(Object sender, GridCommandEventArgs e) {
-        if ("Delete".equals(e.getCommandName())) {
-            Integer rowId = getRowId(e);
-            if (rowId != null) {
-                deleteRows(List.of(rowId));
-            }
+    @CheckPower("CoreTitleUserDelete")
+    public void Grid2_Delete(Object sender, GridCommandEventArgs e) {
+        Integer rowId = getRowId(e);
+        if (rowId != null) {
+            deleteRows(List.of(rowId));
         }
     }
 }

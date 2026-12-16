@@ -91,24 +91,18 @@ public class RoleModel extends AdminPageBase {
         loadData();
     }
 
-    public void Grid1_RowCommand(Object sender, GridCommandEventArgs e) {
-        if ("Delete".equals(e.getCommandName())) {
-            Integer rowId = getRowId(e);
-            if (rowId == null) {
-                return;
-            }
-            // 在操作之前进行权限检查
-            if (!checkPower("CoreRoleDelete")) {
-                checkPowerFailWithAlert();
-                return;
-            }
-            if (userRepository.countByRolesId(rowId) > 0) {
-                Alert.showInTop("删除失败！需要先清空属于此角色的用户！", "", MessageBoxIcon.Warning);
-                return;
-            }
-            roleRepository.deleteById(rowId);
-            AuthService.invalidatePermissionCaches();   // 角色没了，其成员的权限视图变了
-            loadData();
+    @CheckPower("CoreRoleDelete")
+    public void Grid1_Delete(Object sender, GridCommandEventArgs e) {
+        Integer rowId = getRowId(e);
+        if (rowId == null) {
+            return;
         }
+        if (userRepository.countByRolesId(rowId) > 0) {
+            Alert.showInTop("删除失败！需要先清空属于此角色的用户！", "", MessageBoxIcon.Warning);
+            return;
+        }
+        roleRepository.deleteById(rowId);
+        AuthService.invalidatePermissionCaches();   // 角色没了，其成员的权限视图变了
+        loadData();
     }
 }

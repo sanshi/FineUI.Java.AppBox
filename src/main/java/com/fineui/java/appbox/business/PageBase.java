@@ -4,6 +4,7 @@ import com.fineui.java.core.Alert;
 import com.fineui.java.core.FineUIPageBase;
 import com.fineui.java.core.GridCommandEventArgs;
 import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.PageContext;
 import com.fineui.java.core.Notify;
 import com.fineui.java.core.controls.Grid;
 import com.fineui.java.core.enums.Position;
@@ -94,6 +95,18 @@ public abstract class PageBase extends FineUIPageBase {
     /** 当前用户是否拥有某权限。 */
     protected boolean checkPower(String powerName) {
         return authService.checkPower(powerName);
+    }
+
+    /** 检查回发内的业务分支。返回 false 时已经登记中止提示，调用方须立即退出。 */
+    protected boolean checkPowerOrAbort(String powerName) {
+        if (powerName == null || powerName.isBlank()) {
+            throw new IllegalArgumentException("操作权限名不能为空。");
+        }
+        if (authService.isAuthenticated() && checkPower(powerName)) {
+            return true;
+        }
+        PageContext.abortPage(AppBoxInterceptor.CHECK_POWER_FAIL_ACTION_MESSAGE, MessageBoxIcon.Warning);
+        return false;
     }
 
     /** 回发事件里的操作级校验失败：在顶层窗口弹提示。 */

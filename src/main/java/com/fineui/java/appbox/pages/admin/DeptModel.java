@@ -57,27 +57,21 @@ public class DeptModel extends AdminPageBase {
         loadData();
     }
 
-    public void Grid1_RowCommand(Object sender, GridCommandEventArgs e) {
-        if ("Delete".equals(e.getCommandName())) {
-            Integer rowId = getRowId(e);
-            if (rowId == null) {
-                return;
-            }
-            // 在操作之前进行权限检查
-            if (!checkPower("CoreDeptDelete")) {
-                checkPowerFailWithAlert();
-                return;
-            }
-            if (userRepository.countByDeptId(rowId) > 0) {
-                Alert.showInTop("删除失败！需要先清空属于此部门的用户！", "", MessageBoxIcon.Warning);
-                return;
-            }
-            if (!deptRepository.findByParentIdOrderBySortIndexAsc(rowId).isEmpty()) {
-                Alert.showInTop("删除失败！请先删除子部门！", "", MessageBoxIcon.Warning);
-                return;
-            }
-            deptRepository.deleteById(rowId);
-            loadData();
+    @CheckPower("CoreDeptDelete")
+    public void Grid1_Delete(Object sender, GridCommandEventArgs e) {
+        Integer rowId = getRowId(e);
+        if (rowId == null) {
+            return;
         }
+        if (userRepository.countByDeptId(rowId) > 0) {
+            Alert.showInTop("删除失败！需要先清空属于此部门的用户！", "", MessageBoxIcon.Warning);
+            return;
+        }
+        if (!deptRepository.findByParentIdOrderBySortIndexAsc(rowId).isEmpty()) {
+            Alert.showInTop("删除失败！请先删除子部门！", "", MessageBoxIcon.Warning);
+            return;
+        }
+        deptRepository.deleteById(rowId);
+        loadData();
     }
 }

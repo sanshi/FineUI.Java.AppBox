@@ -95,28 +95,22 @@ public class PowerModel extends AdminPageBase {
         loadData();
     }
 
-    public void Grid1_RowCommand(Object sender, GridCommandEventArgs e) {
-        if ("Delete".equals(e.getCommandName())) {
-            Integer rowId = getRowId(e);
-            if (rowId == null) {
-                return;
-            }
-            // 在操作之前进行权限检查
-            if (!checkPower("CorePowerDelete")) {
-                checkPowerFailWithAlert();
-                return;
-            }
-            if (menuRepository.countByViewPowerId(rowId) > 0) {
-                Alert.showInTop("删除失败！需要先清空引用此权限的菜单！", "", MessageBoxIcon.Warning);
-                return;
-            }
-            if (roleRepository.countByPowersId(rowId) > 0) {
-                Alert.showInTop("删除失败！需要先清空使用此权限的角色！", "", MessageBoxIcon.Warning);
-                return;
-            }
-            powerRepository.deleteById(rowId);
-            AuthService.invalidatePermissionCaches();   // 权限没了，引用它的角色成员权限视图变了
-            loadData();
+    @CheckPower("CorePowerDelete")
+    public void Grid1_Delete(Object sender, GridCommandEventArgs e) {
+        Integer rowId = getRowId(e);
+        if (rowId == null) {
+            return;
         }
+        if (menuRepository.countByViewPowerId(rowId) > 0) {
+            Alert.showInTop("删除失败！需要先清空引用此权限的菜单！", "", MessageBoxIcon.Warning);
+            return;
+        }
+        if (roleRepository.countByPowersId(rowId) > 0) {
+            Alert.showInTop("删除失败！需要先清空使用此权限的角色！", "", MessageBoxIcon.Warning);
+            return;
+        }
+        powerRepository.deleteById(rowId);
+        AuthService.invalidatePermissionCaches();   // 权限没了，引用它的角色成员权限视图变了
+        loadData();
     }
 }

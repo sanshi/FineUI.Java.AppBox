@@ -136,14 +136,8 @@ public class RolePowerModel extends AdminPageBase {
         loadGrid2Data();
     }
 
-    public void Page_CustomEvent(Object sender, CustomEventArgs e) {
-        if (!"Grid2_SavePowers".equals(e.getEventName())) {
-            return;
-        }
-        if (!checkPower("CoreRolePowerEdit")) {
-            checkPowerFailWithAlert();
-            return;
-        }
+    @CheckPower("CoreRolePowerEdit")
+    public void Grid2_SavePowers(Object sender, CustomEventArgs e) {
         Integer roleId = selectedRoleId();
         if (roleId == null) {
             return;

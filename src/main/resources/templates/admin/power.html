@@ -23,19 +23,18 @@
                     </f:form>
                     <f:grid id="Grid1" box-flex="1" show-border="true" show-border-shadow="true" show-header="false" enable-check-box-select="false"
                         row-type-from="powers" data-id-field="id" data-text-field="name" data-key-names="id" allow-sorting="true" sort-field="groupName"
-                        sort-direction="DESC" on-sort="Grid1_Sort" allow-paging="true" is-database-paging="true" on-page-index-changed="Grid1_PageIndexChanged"
-                        on-row-command="Grid1_RowCommand">
+                        sort-direction="DESC" on-sort="Grid1_Sort" allow-paging="true" is-database-paging="true" on-page-index-changed="Grid1_PageIndexChanged">
                         <f:columns>
                             <f:row-number-field enable-paging-number="true"></f:row-number-field>
                             <f:render-field for="groupName" quick-sort-field="true" width="120"></f:render-field>
                             <f:render-field for="name" quick-sort-field="true" width="180"></f:render-field>
                             <f:render-field for="title" quick-sort-field="true" width="180"></f:render-field>
                             <f:render-field for="remark" quick-sort-field="true" expand-unused-space="true"></f:render-field>
-                            <f:render-field enable-column-hide="false" enable-header-menu="false" width="100">
+                            <f:render-field column-id="Actions" enable-column-hide="false" enable-header-menu="false" width="100">
                                 <f:commands>
                                     <f:command command-name="Edit" icon="Pencil" tool-tip="编辑" window-id="Window1" window-title="编辑"
                                         window-iframe-url-format-string="/admin/power-edit?id={0}" window-iframe-url-fields="id"></f:command>
-                                    <f:command command-name="Delete" icon="Delete" tool-tip="删除" css-class="mybtn3" confirm-text="确定删除此记录？"
+                                    <f:command command-name="Delete" on-click="Grid1_Delete" icon="Delete" tool-tip="删除" css-class="mybtn3" confirm-text="确定删除此记录？"
                                         confirm-target="Top"></f:command>
                                 </f:commands>
                             </f:render-field>

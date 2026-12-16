@@ -53,22 +53,17 @@ public class MenuModel extends AdminPageBase {
         loadData();
     }
 
-    public void Grid1_RowCommand(Object sender, GridCommandEventArgs e) {
-        if ("Delete".equals(e.getCommandName())) {
-            Integer rowId = getRowId(e);
-            if (rowId == null) {
-                return;
-            }
-            if (!checkPower("CoreMenuDelete")) {
-                checkPowerFailWithAlert();
-                return;
-            }
-            if (!menuRepository.findByParentIdOrderBySortIndexAsc(rowId).isEmpty()) {
-                Alert.showInTop("删除失败！请先删除子菜单！", "", MessageBoxIcon.Warning);
-                return;
-            }
-            menuRepository.deleteById(rowId);
-            loadData();
+    @CheckPower("CoreMenuDelete")
+    public void Grid1_Delete(Object sender, GridCommandEventArgs e) {
+        Integer rowId = getRowId(e);
+        if (rowId == null) {
+            return;
         }
+        if (!menuRepository.findByParentIdOrderBySortIndexAsc(rowId).isEmpty()) {
+            Alert.showInTop("删除失败！请先删除子菜单！", "", MessageBoxIcon.Warning);
+            return;
+        }
+        menuRepository.deleteById(rowId);
+        loadData();
     }
 }
