@@ -11,6 +11,7 @@ import com.fineui.java.appbox.repository.RoleRepository;
 import com.fineui.java.appbox.repository.TitleRepository;
 import com.fineui.java.appbox.repository.UserRepository;
 import com.fineui.java.binding.BindProperty;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.PageContext;
 import com.fineui.java.core.ActiveWindow;
 import com.fineui.java.core.EventArgs;
@@ -71,7 +72,7 @@ public class UserEditModel extends AdminPageBase {
             return;
         }
         if ("admin".equals(storedUser.getName()) && !"admin".equals(getIdentityName())) {
-            PageContext.abortPage("你无权编辑超级管理员！", ActiveWindow.hideCommand());
+            PageContext.abortPage("你无权编辑超级管理员！", MessageBoxKind.Error, ActiveWindow.hideCommand());
             return;
         }
         if (!isPostBack()) {

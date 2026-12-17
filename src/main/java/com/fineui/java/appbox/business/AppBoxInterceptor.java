@@ -2,7 +2,7 @@ package com.fineui.java.appbox.business;
 
 import com.fineui.java.autoconfigure.StateCodec;
 import com.fineui.java.core.ClientCommand;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.PageContext;
 import com.fineui.java.core.PageRegistry;
 import jakarta.servlet.http.HttpServletRequest;
@@ -80,7 +80,7 @@ public class AppBoxInterceptor implements HandlerInterceptor {
                     response.sendRedirect(request.getContextPath() + "/access-denied");
                 } else if ("POST".equalsIgnoreCase(request.getMethod())
                         && "true".equals(request.getHeader("X-FineUI-Ajax"))) {
-                    writePageDeniedNotification(response);
+                    writePageDeniedAlert(response);
                 } else {
                     response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                 }
@@ -90,11 +90,11 @@ public class AppBoxInterceptor implements HandlerInterceptor {
         return true;
     }
 
-    private void writePageDeniedNotification(HttpServletResponse response) throws IOException {
+    private void writePageDeniedAlert(HttpServletResponse response) throws IOException {
         // 拦截器先于 FineUI 回发控制器执行。这里只登记警告弹框，不创建业务页面，也不加载控件数据。
         PageContext.begin(null, true);
         try {
-            PageContext.execute(ClientCommand.alert(CHECK_POWER_FAIL_PAGE_MESSAGE, MessageBoxIcon.Warning));
+            PageContext.execute(ClientCommand.alert(CHECK_POWER_FAIL_PAGE_MESSAGE, MessageBoxKind.Warning));
             response.setContentType("application/json;charset=UTF-8");
             response.getWriter().write(codec.write(Map.of("commands", PageContext.current().commands())));
         } finally {

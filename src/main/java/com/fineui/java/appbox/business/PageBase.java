@@ -5,6 +5,7 @@ import com.fineui.java.core.ClientCommand;
 import com.fineui.java.core.FineUIPageBase;
 import com.fineui.java.core.GridCommandEventArgs;
 import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.PageContext;
 import com.fineui.java.core.Notify;
 import com.fineui.java.core.controls.Grid;
@@ -107,13 +108,13 @@ public abstract class PageBase extends FineUIPageBase {
             return true;
         }
         String message = authService.getPowerDeniedMessage(powerName);
-        PageContext.abortPostback(ClientCommand.alert(message, MessageBoxIcon.Error));
+        PageContext.abortPostback(ClientCommand.alert(message, MessageBoxKind.Error));
         return false;
     }
 
     /** 回发事件里的操作级校验失败：在顶层窗口弹提示。 */
     protected void checkPowerFailWithAlert() {
-        Alert.showInTop(AppBoxInterceptor.CHECK_POWER_FAIL_ACTION_MESSAGE, "", MessageBoxIcon.Warning);
+        Alert.showInTop(AppBoxInterceptor.CHECK_POWER_FAIL_ACTION_MESSAGE, MessageBoxKind.Error);
     }
 
     // —— 环境 ——

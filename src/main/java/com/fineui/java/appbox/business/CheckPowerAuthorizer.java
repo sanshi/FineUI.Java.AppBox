@@ -1,7 +1,7 @@
 package com.fineui.java.appbox.business;
 
 import com.fineui.java.core.ClientCommand;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.web.EventAuthorizationFailedContext;
 import com.fineui.java.web.FineUIEventAuthorizer;
 import jakarta.servlet.http.HttpServletRequest;
@@ -42,6 +42,6 @@ public final class CheckPowerAuthorizer
                 context.getPageType().getSimpleName(), context.getHandlerMethod().getName());
 
         String message = authService.getPowerDeniedMessage(rule.value());
-        return CompletableFuture.completedFuture(ClientCommand.alert(message, MessageBoxIcon.Error));
+        return CompletableFuture.completedFuture(ClientCommand.alert(message, MessageBoxKind.Error));
     }
 }
