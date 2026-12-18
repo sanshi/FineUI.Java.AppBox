@@ -9,7 +9,7 @@ import com.fineui.java.appbox.repository.UserRepository;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.GridCommandEventArgs;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.Button;
 import com.fineui.java.core.controls.Grid;
 
@@ -64,11 +64,11 @@ public class DeptModel extends AdminPageBase {
             return;
         }
         if (userRepository.countByDeptId(rowId) > 0) {
-            Alert.showInTop("删除失败！需要先清空属于此部门的用户！", "", MessageBoxIcon.Warning);
+            Alert.showInTop("删除失败！需要先清空属于此部门的用户！", "", MessageBoxKind.Warning);
             return;
         }
         if (!deptRepository.findByParentIdOrderBySortIndexAsc(rowId).isEmpty()) {
-            Alert.showInTop("删除失败！请先删除子部门！", "", MessageBoxIcon.Warning);
+            Alert.showInTop("删除失败！请先删除子部门！", "", MessageBoxKind.Warning);
             return;
         }
         deptRepository.deleteById(rowId);

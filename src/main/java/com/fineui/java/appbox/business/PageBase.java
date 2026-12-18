@@ -4,7 +4,6 @@ import com.fineui.java.core.Alert;
 import com.fineui.java.core.ClientCommand;
 import com.fineui.java.core.FineUIPageBase;
 import com.fineui.java.core.GridCommandEventArgs;
-import com.fineui.java.core.MessageBoxIcon;
 import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.PageContext;
 import com.fineui.java.core.Notify;
@@ -37,19 +36,19 @@ public abstract class PageBase extends FineUIPageBase {
 
     /** 用 AppBox 统一样式显示普通文本通知。 */
     protected void showNotify(String message) {
-        showNotify(message, MessageBoxIcon.Information);
+        showNotify(message, MessageBoxKind.Information);
     }
 
-    /** 用 AppBox 统一样式显示普通文本通知，并指定图标。 */
-    protected void showNotify(String message, MessageBoxIcon icon) {
-        showNotify(message, icon, Target.Top);
+    /** 用 AppBox 统一样式显示普通文本通知，并指定消息类别。 */
+    protected void showNotify(String message, MessageBoxKind kind) {
+        showNotify(message, kind, Target.Top);
     }
 
     /** 用 AppBox 统一样式显示普通文本通知，并指定目标窗口。 */
-    protected void showNotify(String message, MessageBoxIcon icon, Target target) {
+    protected void showNotify(String message, MessageBoxKind kind, Target target) {
         Notify notify = new Notify();
         notify.setMessage(message);
-        notify.setMessageBoxIcon(icon);
+        notify.setMessageBoxKind(kind);
         notify.setTarget(target);
         notify.setPositionX(Position.Center);
         notify.setPositionY(Position.Top);

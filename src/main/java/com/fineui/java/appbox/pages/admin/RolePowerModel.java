@@ -14,7 +14,7 @@ import com.fineui.java.core.CustomEventArgs;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.PageContext;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.Button;
 import com.fineui.java.core.controls.Grid;
 
@@ -154,6 +154,6 @@ public class RolePowerModel extends AdminPageBase {
         role.getPowers().addAll(powerRepository.findAllById(powerIds));
         roleRepository.save(role);
         AuthService.invalidatePermissionCaches();   // 该角色下的在线用户下次请求即按新权限判定
-        Alert.showInTop("当前角色的权限更新成功！", "", MessageBoxIcon.Information);
+        Alert.showInTop("当前角色的权限更新成功！", "", MessageBoxKind.Information);
     }
 }

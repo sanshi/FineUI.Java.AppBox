@@ -10,7 +10,7 @@ import com.fineui.java.appbox.repository.UserRepository;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.GridCommandEventArgs;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.Button;
 import com.fineui.java.core.controls.DropDownList;
 import com.fineui.java.core.controls.Grid;
@@ -98,7 +98,7 @@ public class RoleModel extends AdminPageBase {
             return;
         }
         if (userRepository.countByRolesId(rowId) > 0) {
-            Alert.showInTop("删除失败！需要先清空属于此角色的用户！", "", MessageBoxIcon.Warning);
+            Alert.showInTop("删除失败！需要先清空属于此角色的用户！", "", MessageBoxKind.Warning);
             return;
         }
         roleRepository.deleteById(rowId);

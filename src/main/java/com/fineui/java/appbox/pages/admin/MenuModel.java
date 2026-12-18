@@ -8,7 +8,7 @@ import com.fineui.java.appbox.repository.MenuRepository;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
 import com.fineui.java.core.GridCommandEventArgs;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.Button;
 import com.fineui.java.core.controls.Grid;
 
@@ -60,7 +60,7 @@ public class MenuModel extends AdminPageBase {
             return;
         }
         if (!menuRepository.findByParentIdOrderBySortIndexAsc(rowId).isEmpty()) {
-            Alert.showInTop("删除失败！请先删除子菜单！", "", MessageBoxIcon.Warning);
+            Alert.showInTop("删除失败！请先删除子菜单！", "", MessageBoxKind.Warning);
             return;
         }
         menuRepository.deleteById(rowId);

@@ -7,7 +7,7 @@ import com.fineui.java.appbox.model.User;
 import com.fineui.java.appbox.repository.UserRepository;
 import com.fineui.java.core.EventArgs;
 import com.fineui.java.core.FineUIPage;
-import com.fineui.java.core.MessageBoxIcon;
+import com.fineui.java.core.MessageBoxKind;
 import com.fineui.java.core.controls.TextBox;
 
 /** 修改当前登录用户自己的密码（路由 {@code admin/change-password}）：校验当前密码、两次新密码一致后更新。 */
@@ -47,6 +47,6 @@ public class ChangePasswordModel extends AdminPageBase {
         }
         user.setPassword(PasswordUtil.createDbPassword(newPass));
         userRepository.save(user);
-        Alert.showInTop("修改密码成功！", "", MessageBoxIcon.Information);
+        Alert.showInTop("修改密码成功！", "", MessageBoxKind.Information);
     }
 }
