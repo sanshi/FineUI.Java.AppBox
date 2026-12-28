@@ -97,6 +97,8 @@ src/main/resources/
 - **换数据库**：改 `pom.xml` 里的驱动依赖与 `application.properties` 的连接串即可（MySQL / PostgreSQL / SQL Server 均可），业务代码无需改动；
   生产环境建议用 Flyway / Liquibase 管理表结构版本。
 
+**升级已有 H2 数据库**　Java 登录时已经锁定用户行。新增的唯一约束也会阻止其他写入途径给同一用户创建多条记录。升级前备份数据库并停止所有应用实例，在原库执行 [database/H2/upgrade-online-user.sql](database/H2/upgrade-online-user.sql)，成功后再启动新版应用。脚本只清理重复的在线状态，每个用户保留最后活跃的一条，并为 `user_id` 添加唯一约束。脚本可重复执行。使用其他数据库时，请在对应的迁移工具中执行同样的去重和唯一约束变更。
+
 ## 常见问题
 
 1. **`Could not find artifact com.fineui:fineui-java`**：先检查 Maven 网络、代理与中央仓库镜像。

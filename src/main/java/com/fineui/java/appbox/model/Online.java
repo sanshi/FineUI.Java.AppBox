@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -17,7 +18,7 @@ import java.time.LocalDateTime;
 
 /** 在线用户记录：登录时登记（IP + 登录时间），之后每次请求按节流间隔刷新最后操作时间。每个用户至多一条。 */
 @Entity
-@Table(name = "onlines")
+@Table(name = "onlines", uniqueConstraints = @UniqueConstraint(name = "uk_onlines_user_id", columnNames = "user_id"))
 public class Online implements KeyId {
 
     @Id
