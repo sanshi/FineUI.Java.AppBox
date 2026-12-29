@@ -54,7 +54,8 @@
                                             <f:button id="btnSelectAll" text="全选" click-handler="onSelectAllClick"></f:button>
                                             <f:button id="btnUnselectAll" text="反选" click-handler="onUnselectAllClick"></f:button>
                                             <f:toolbar-separator></f:toolbar-separator>
-                                            <f:button id="btnGroupUpdate" button-color="Primary" icon="GroupEdit" text="更新当前角色权限" click-handler="savePowers">
+                                            <f:button id="btnGroupUpdate" button-color="Primary" icon="GroupEdit" text="更新当前角色权限"
+                                                click-handler="onSavePowersClick">
                                             </f:button>
                                         </f:items>
                                     </f:toolbar>
@@ -133,7 +134,7 @@
                     });
                 }
 
-                function savePowers(event) {
+                function onSavePowersClick(event) {
                     var selectedPowerIDs = [];
                     getAllCheckboxEls().each(function() {
                         if (this.checked) {
